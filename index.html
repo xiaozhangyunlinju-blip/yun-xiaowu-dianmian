@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>云小屋店面 · 三姐妹小店</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(180deg,#1b2a52,#3a4a7a 55%,#f7c8d8);min-height:100vh;color:#33261f}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 28px}
+h1{text-align:center;color:#fff;margin:10px 0 2px;font-size:30px;letter-spacing:2px;text-shadow:0 3px 0 #0003}
+.sub{text-align:center;color:#ffe9f3;margin:0 0 14px;font-size:14px}
+.card{background:#fffaf2;border-radius:22px;padding:16px;box-shadow:0 10px 28px #0004;margin-bottom:14px}
+h2{margin:0 0 12px;font-size:19px}.row{display:flex;gap:10px}
+.sister{flex:1;border:3px solid #eee;border-radius:18px;padding:10px 4px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
+.sister.sel{border-color:#ff7aa8;transform:translateY(-3px);box-shadow:0 8px 16px #ff7aa855}
+.sister b{display:block;margin-top:6px}.sister small{color:#977}
+.chibi{width:74px;height:92px;margin:0 auto;position:relative}
+.hair{position:absolute;left:7px;top:2px;width:60px;height:62px;border-radius:32px 32px 22px 22px}
+.face{position:absolute;left:17px;top:22px;width:40px;height:38px;background:#ffe3cf;border-radius:50%}
+.face:before,.face:after{content:"";position:absolute;top:16px;width:6px;height:8px;background:#33261f;border-radius:50%}
+.face:before{left:10px}.face:after{right:10px}
+.mouth{position:absolute;left:50%;top:27px;width:10px;height:6px;border-bottom:3px solid #e56b8c;border-radius:50%;transform:translateX(-50%)}
+.bow{position:absolute;top:-4px;right:2px;background:#fff;color:#e5487f;border:2px solid #ffb3cd;font-size:11px;font-weight:900;padding:1px 5px;border-radius:10px;z-index:2}
+.body{position:absolute;left:15px;bottom:0;width:44px;height:34px;border-radius:14px 14px 8px 8px}
+.twin:before,.twin:after{content:"";position:absolute;top:18px;width:18px;height:52px;background:inherit;border-radius:12px}
+.twin:before{left:-8px}.twin:after{right:-8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid #ecd9c8;background:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;font-size:15px}
+.opt.sel{border-color:#ff7aa8;background:#ffe6ef;font-weight:700}.opt.lock{opacity:.45}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:18px;font-weight:800;background:linear-gradient(90deg,#ff7aa8,#ffb35c);color:#fff;cursor:pointer;box-shadow:0 6px 0 #d6537f}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #d6537f}
+.btn.ghost{background:#fff;color:#e5487f;box-shadow:0 4px 0 #f3c4d4;margin-top:10px}
+.shop{border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#ffe9c9,#fff6e8);border:4px solid #b8794a}
+.sign{margin:14px 18px 0;text-align:center;padding:10px;border-radius:14px;font-size:22px;font-weight:900;letter-spacing:3px;background:#8a5a34;color:#ffe9b8}
+.sign.neon{background:#241b3a;color:#7df9ff;text-shadow:0 0 8px #7df9ff,0 0 18px #ff7ae0;box-shadow:0 0 18px #7df9ff88}
+.sign.star{background:linear-gradient(90deg,#ffcf5c,#ff9d5c);color:#6b3410}
+.sign.rainbow{background:linear-gradient(90deg,#ff8fa3,#ffd166,#8be08b,#6ecbff,#c39bff);color:#fff;text-shadow:0 2px 3px #0006}
+.lights{text-align:center;font-size:18px;letter-spacing:6px;padding:6px}
+.awning{height:26px;background:repeating-linear-gradient(90deg,var(--awn,#ff8fa3) 0 28px,#fff 28px 56px);border-bottom:4px solid #0002}
+.counter{display:flex;align-items:flex-end;justify-content:space-around;padding:14px 8px 10px;min-height:132px}
+.npc{text-align:center;font-size:52px;animation:bob 1.6s ease-in-out infinite}
+.npc small{display:block;font-size:13px;font-weight:700}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bubble{background:#fff;border:2px solid #f0d7c4;border-radius:16px;padding:10px 12px;margin:0 14px 14px;font-size:16px;text-align:center}
+.hud{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px;color:#7a4a2b}
+.q{font-size:20px;text-align:center;margin:8px 0 14px;line-height:1.5}
+.q .big{font-size:30px;font-weight:900;color:#e5487f}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans button{padding:15px 6px;font-size:18px;border-radius:14px;border:2px solid #ecd9c8;background:#fff;cursor:pointer;font-weight:700}
+.ans button.right{background:#d9f7d4;border-color:#58b368}
+.ans button.wrong{background:#ffe0e0;border-color:#e56b6b}
+.feed{text-align:center;min-height:28px;font-weight:800;margin-top:12px}
+.hidden{display:none}.three{display:flex;gap:8px}
+.mini{flex:1;text-align:center;background:linear-gradient(180deg,#2b3560,#574b7a);border-radius:16px;padding:12px 4px;color:#fff}
+.mini .lights{font-size:13px;letter-spacing:2px}.mini b{display:block;margin:6px 0 2px}
+.progress{height:12px;background:#f3e2d3;border-radius:99px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffb35c,#ff7aa8);transition:.3s}
+</style></head><body><div class="wrap">
+<h1>🏠 云小屋店面</h1><p class="sub">三姐妹开店 · 答英文单词上菜赚星星 ⭐</p>
+<section id="s-select" class="card">
+<h2>① 选一位店长</h2><div class="row" id="sisters"></div>
+<h2 style="margin-top:18px">② 装修店面</h2>
+<p>招牌</p><div class="opts" id="signOpts"></div>
+<p>灯光</p><div class="opts" id="lightOpts"></div>
+<p>遮阳棚</p><div class="opts" id="awnOpts"></div>
+<div style="height:14px"></div><div id="preview"></div>
+<div style="height:14px"></div><button class="btn" onclick="startGame()">开门迎客！🎉</button>
+</section>
+<section id="s-game" class="hidden"><div class="card">
+<div class="hud"><span id="hudStar">⭐ 0</span><span id="hudCust">客人 1/9</span><span id="hudCombo">连对 0</span></div>
+<div class="progress"><i id="bar" style="width:0%"></i></div>
+<div id="scene"></div><div class="q" id="question"></div>
+<div class="ans" id="answers"></div><div class="feed" id="feed"></div>
+<button class="btn ghost" onclick="speakWord()">🔊 听一听这个词</button>
+</div></section>
+<section id="s-final" class="card hidden">
+<h2 style="text-align:center">📸 三家店一起亮灯啦！</h2>
+<div class="three" id="threeShops"></div>
+<p id="finalText" style="text-align:center;font-size:17px;line-height:1.7"></p>
+<button class="btn" onclick="location.reload()">再开一次店 🔁</button>
+</section>
+<p style="text-align:center;color:#fff;font-size:12px">小张 · 小臻 · 小涵 三姐妹出品 🎀</p>
+</div><script>
+const SISTERS=[
+ {id:'zhang',name:'小张',desc:'大姐姐 · 蓝发',hair:'#5aa7e8',outfit:'#7a9be0',shop:'小张的云邻居店'},
+ {id:'zhen',name:'小臻',desc:'妹妹 · 粉双马尾',hair:'#ff9ec4',outfit:'#ffb3cd',twin:true,shop:'小臻的云小屋店'},
+ {id:'han',name:'小涵',desc:'妹妹 · 薄荷绿发',hair:'#7fd8b8',outfit:'#ff9d4d',shop:'小涵的推门小店'}];
+const SIGNS=[{id:'wood',name:'🪵 木招牌',need:0},{id:'star',name:'⭐ 星星招牌',need:5},{id:'neon',name:'💡 霓虹招牌',need:10},{id:'rainbow',name:'🌈 彩虹招牌',need:16}];
+const LIGHTS=[{id:'warm',name:'🟡 暖黄灯',dots:'🟡🟡🟡🟡🟡'},{id:'pink',name:'🩷 粉粉灯',dots:'🩷💛🩷💛🩷'},{id:'star',name:'✨ 星星灯',dots:'⭐✨⭐✨⭐'}];
+const AWNS=[{id:'pink',name:'粉白棚',c:'#ff8fa3'},{id:'mint',name:'薄荷棚',c:'#6fd3ae'},{id:'blue',name:'天空棚',c:'#6ecbff'}];
+const NPCS=[{n:'阿澈',e:'🩵'},{n:'知微',e:'📚'},{n:'小陈',e:'🌸'},{n:'蓝胖子',e:'🐱'},{n:'阿雨',e:'☔'},{n:'涵哥',e:'😎'}];
+const MENU=[
+ {en:'cake',cn:'蛋糕',e:'🍰'},{en:'bread',cn:'面包',e:'🍞'},{en:'milk',cn:'牛奶',e:'🥛'},
+ {en:'apple',cn:'苹果',e:'🍎'},{en:'egg',cn:'鸡蛋',e:'🥚'},{en:'rice',cn:'米饭',e:'🍚'},
+ {en:'fish',cn:'鱼',e:'🐟'},{en:'tea',cn:'茶',e:'🍵'},{en:'soup',cn:'汤',e:'🍲'},
+ {en:'banana',cn:'香蕉',e:'🍌'},{en:'cheese',cn:'奶酪',e:'🧀'},{en:'juice',cn:'果汁',e:'🧃'}];
+let sel={sister:SISTERS[0],sign:'wood',light:LIGHTS[0],awn:AWNS[0]};
+let stars=0,cust=0,combo=0,total=9,cur=null,locked=false,unlocked=new Set(['wood']);
+const $=id=>document.getElementById(id);
+function chibi(s,scale=1){return `<div class="chibi" style="transform:scale(${scale})"><div class="hair ${s.twin?'twin':''}" style="background:${s.hair}"></div><div class="bow">🎀M</div><div class="face"><div class="mouth"></div></div><div class="body" style="background:${s.outfit}"></div></div>`}
+function shopHTML(s,sign,light,awn,npc){
+ return `<div class="shop"><div class="sign ${sign}">${s.shop}</div><div class="lights">${light.dots}</div><div class="awning" style="--awn:${awn.c}"></div><div class="counter">${npc?`<div class="npc">${npc.e}<small>${npc.n}</small></div>`:''}<div>${chibi(s,.9)}<div style="text-align:center;font-weight:800">${s.name}店长</div></div></div>${npc?`<div class="bubble" id="bubble"></div>`:''}</div>`}
+function renderSelect(){
+ $('sisters').innerHTML=SISTERS.map((s,i)=>`<div class="sister ${sel.sister.id==s.id?'sel':''}" onclick="sel.sister=SISTERS[${i}];renderSelect()">${chibi(s)}<b>${s.name}</b><small>${s.desc}</small></div>`).join('');
+ $('signOpts').innerHTML=SIGNS.map(s=>{const ok=unlocked.has(s.id);return `<button class="opt ${sel.sign==s.id?'sel':''} ${ok?'':'lock'}" onclick="${ok?`sel.sign='${s.id}';renderSelect()`:''}">${s.name}${ok?'':' 🔒⭐'+s.need}</button>`}).join('');
+ $('lightOpts').innerHTML=LIGHTS.map((l,i)=>`<button class="opt ${sel.light.id==l.id?'sel':''}" onclick="sel.light=LIGHTS[${i}];renderSelect()">${l.name}</button>`).join('');
+ $('awnOpts').innerHTML=AWNS.map((a,i)=>`<button class="opt ${sel.awn.id==a.id?'sel':''}" onclick="sel.awn=AWNS[${i}];renderSelect()">${a.name}</button>`).join('');
+ $('preview').innerHTML=shopHTML(sel.sister,sel.sign,sel.light,sel.awn,null);}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function startGame(){$('s-select').classList.add('hidden');$('s-game').classList.remove('hidden');nextCust()}
+function nextCust(){
+ if(cust>=total)return finale();
+ locked=false;const npc=NPCS[cust%NPCS.length];
+ const item=MENU[Math.floor(Math.random()*MENU.length)];
+ const mode=cust%2;
+ const wrong=shuffle(MENU.filter(m=>m!==item)).slice(0,3);
+ cur={npc,item,mode};
+ $('scene').innerHTML=shopHTML(sel.sister,sel.sign,sel.light,sel.awn,npc);
+ $('bubble').textContent=`${npc.n}：我想吃${item.e} ${item.cn}，店长快上菜！`;
+ $('question').innerHTML=mode===0?`“${item.cn}”的英文是？<br><span class="big">${item.e}</span>`:`这个词是什么意思？<br><span class="big">${item.en}</span>`;
+ const opts=shuffle([item,...wrong]);
+ $('answers').innerHTML=opts.map(o=>`<button onclick="answer(this,'${o.en}')">${mode===0?o.en:o.cn}</button>`).join('');
+ $('feed').textContent='';updateHud();}
+function updateHud(){$('hudStar').textContent='⭐ '+stars;$('hudCust').textContent=`客人 ${Math.min(cust+1,total)}/${total}`;$('hudCombo').textContent='连对 '+combo;$('bar').style.width=(cust/total*100)+'%'}
+function speakWord(){try{const u=new SpeechSynthesisUtterance(cur.item.en);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function answer(btn,en){
+ if(locked)return;locked=true;const ok=en===cur.item.en;
+ [...$('answers').children].forEach(b=>{if(b.textContent===cur.item.en||b.textContent===cur.item.cn)b.classList.add('right')});
+ if(ok){combo++;const gain=combo>=3?3:2;stars+=gain;btn.classList.add('right');
+  $('bubble').textContent=`${cur.npc.n}：${cur.item.e} 好好吃！谢谢${sel.sister.name}店长！`;
+  $('feed').textContent=`✅ 答对啦！${cur.item.en} = ${cur.item.cn}，+${gain}⭐`;
+  SIGNS.forEach(s=>{if(stars>=s.need&&!unlocked.has(s.id)){unlocked.add(s.id);$('feed').textContent+=` 🎉 解锁${s.name}！`;}});
+ }else{combo=0;btn.classList.add('wrong');stars+=1;
+  $('feed').textContent=`💪 就差一点：${cur.item.en} = ${cur.item.cn}，记住它 +1⭐`;}
+ speakWord();cust++;updateHud();setTimeout(nextCust,1900);}
+function finale(){
+ $('s-game').classList.add('hidden');$('s-final').classList.remove('hidden');
+ $('threeShops').innerHTML=SISTERS.map(s=>`<div class="mini"><div class="lights">${sel.light.dots}</div>${chibi(s,.85)}<b>${s.shop}</b><small>💡 亮灯啦</small></div>`).join('');
+ $('finalText').innerHTML=`今天招待了 ${total} 位客人，赚到 <b>⭐ ${stars}</b>！<br>解锁招牌：${SIGNS.filter(s=>unlocked.has(s.id)).map(s=>s.name).join('、')}<br>三姐妹的店一起亮灯，合影成功 📸🎀`;}
+renderSelect();
+</script></body></html>
